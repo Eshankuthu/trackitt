@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 const WEBSITE_URL = "https://www.visabulletin.ai";
-const IOS_APP_URL = "https://apps.apple.com/app/visa-bulletin-ai/id6743597789";
+const IOS_APP_URL = "https://apps.apple.com/us/app/visa-bulletin-ai/id6758679813";
 const ANDROID_APP_URL =
   "https://play.google.com/store/apps/details?id=com.elkwalk.visabulletin";
 
