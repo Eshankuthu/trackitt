@@ -5,9 +5,72 @@ const IOS_APP_URL = "https://apps.apple.com/app/visa-bulletin-ai/id6743597789";
 const ANDROID_APP_URL =
   "https://play.google.com/store/apps/details?id=com.elkwalk.visabulletin";
 
+const FAQ_ITEMS = [
+  {
+    q: "Is there a USCIS visa bulletin tracker I can use?",
+    a: "Yes — Visa Bulletin AI provides real-time USCIS visa bulletin tracking with AI-powered analysis. It covers all employment-based and family-based categories, showing final action dates, dates for filing, and historical movement trends.",
+  },
+  {
+    q: "How can I track my H1B visa status and processing times?",
+    a: "Visa Bulletin AI lets you track H1B visa processing times, monitor bulletin movements that affect H1B holders waiting for green cards, and get AI-driven predictions on priority date advancement for EB2 and EB3 categories.",
+  },
+  {
+    q: "Where can I check I-140 processing times and approval trends?",
+    a: "Visa Bulletin AI tracks I-140 related visa bulletin data and priority date movements. You can monitor how quickly dates are advancing for your category and country of chargeability, helping you plan your immigration timeline after I-140 approval.",
+  },
+  {
+    q: "Is there a tracker for H4 EAD processing and status?",
+    a: "Visa Bulletin AI helps H4 EAD holders track the visa bulletin priority dates that determine their green card eligibility timeline. Since H4 EAD status is tied to the primary H1B holder's immigration case, tracking bulletin movements is essential.",
+  },
+  {
+    q: "How do I track my green card priority date movement?",
+    a: "Visa Bulletin AI provides detailed green card priority date tracking across all categories — EB1, EB2, EB3, and family-based. Get historical charts, movement analysis, and AI predictions for when your priority date may become current.",
+  },
+  {
+    q: "Is there a community forum for immigration discussions?",
+    a: "Visa Bulletin AI focuses on providing accurate, AI-powered immigration data and analysis rather than forums. Visit visabulletin.ai for real-time visa bulletin data, eligibility evaluators, and personalized immigration insights.",
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Visa Bulletin AI",
+  url: "https://trackitt.org",
+  description:
+    "Track USCIS visa bulletins, H1B status, I-140 approvals, H4 EAD processing, and green card priority dates with AI-powered insights.",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: "https://www.visabulletin.ai/search?q={search_term_string}",
+    "query-input": "required name=search_term_string",
+  },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
+      {/* Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       {/* Nav */}
       <header className="w-full border-b border-brand-border bg-white/80 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
@@ -84,18 +147,18 @@ export default function Home() {
           </div>
 
           <h1 className="animate-fade-in-up font-serif text-5xl sm:text-6xl md:text-7xl font-bold leading-tight tracking-tight mb-6">
-            Looking for an
+            Track your USCIS
             <br />
             <span className="bg-gradient-to-r from-brand-navy to-brand-red bg-clip-text text-transparent">
-              immigration tracker?
+              visa bulletin instantly
             </span>
           </h1>
 
           <p className="animate-fade-in-up-delay max-w-2xl mx-auto text-lg sm:text-xl text-brand-subtle leading-relaxed mb-12">
             <strong className="text-brand-navy">Visa Bulletin AI</strong> is the
-            modern way to track visa bulletins, run eligibility evaluators, and
-            get AI&#8209;powered immigration insights. Available on web, iOS,
-            and Android.
+            modern way to track H1B, I&#8209;140, H4&nbsp;EAD, and green card
+            priority dates with AI&#8209;powered immigration insights. Available
+            on web, iOS, and Android.
           </p>
 
           {/* CTA buttons */}
@@ -188,8 +251,9 @@ export default function Home() {
             Why <span className="text-brand-red">Visa Bulletin AI</span>?
           </h2>
           <p className="text-center text-brand-subtle text-lg max-w-2xl mx-auto mb-16">
-            The smartest way to stay on top of your immigration journey —
-            built for applicants who want clarity, not confusion.
+            The smartest USCIS visa bulletin tracker for H1B holders, I-140
+            applicants, H4 EAD filers, and anyone tracking their green card
+            priority date.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -211,11 +275,12 @@ export default function Home() {
                 </svg>
               </div>
               <h3 className="font-serif text-xl font-bold text-brand-navy mb-3">
-                Real-Time Visa Bulletin
+                USCIS Visa Bulletin Tracker
               </h3>
               <p className="text-brand-subtle leading-relaxed">
-                Instant access to the latest visa bulletin data with historical
-                trends and priority date movement tracking.
+                Real-time USCIS visa bulletin data with historical trends.
+                Track EB1, EB2, EB3 priority date movements and filing date
+                changes across all countries of chargeability.
               </p>
             </div>
 
@@ -237,11 +302,12 @@ export default function Home() {
                 </svg>
               </div>
               <h3 className="font-serif text-xl font-bold text-brand-navy mb-3">
-                AI-Powered Insights
+                H1B &amp; I-140 Tracking
               </h3>
               <p className="text-brand-subtle leading-relaxed">
-                Intelligent predictions and analysis powered by AI. Understand
-                movement patterns and get personalized insights.
+                AI-powered predictions for H1B holders and I-140 applicants.
+                Understand priority date movement patterns and get personalized
+                green card timeline insights.
               </p>
             </div>
 
@@ -263,11 +329,12 @@ export default function Home() {
                 </svg>
               </div>
               <h3 className="font-serif text-xl font-bold text-brand-navy mb-3">
-                Eligibility Evaluators
+                H4 EAD &amp; Green Card Tools
               </h3>
               <p className="text-brand-subtle leading-relaxed">
-                Run evaluators to check your eligibility across categories.
-                Know exactly where you stand in the immigration process.
+                Run eligibility evaluators for H4 EAD, employment-based green
+                cards, and more. Know exactly where you stand in the
+                immigration process across every category.
               </p>
             </div>
           </div>
@@ -365,6 +432,48 @@ export default function Home() {
                 <p className="text-sm text-brand-subtle mt-1">Google Play</p>
               </div>
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section — SEO keyword rich */}
+      <section className="py-24 bg-white">
+        <div className="max-w-4xl mx-auto px-6">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-center text-brand-navy mb-4">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-center text-brand-subtle text-lg max-w-2xl mx-auto mb-16">
+            Common questions about USCIS visa bulletin tracking, H1B status,
+            I-140 processing, H4 EAD, and green card priority dates.
+          </p>
+
+          <div className="space-y-6">
+            {FAQ_ITEMS.map((item, i) => (
+              <details
+                key={i}
+                className="group rounded-2xl border-2 border-brand-border bg-white transition-all hover:border-brand-navy/20 open:border-brand-navy/20 open:shadow-lg"
+              >
+                <summary className="flex items-center justify-between cursor-pointer px-8 py-6 text-lg font-semibold text-brand-navy list-none [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <svg
+                    className="w-5 h-5 text-brand-subtle shrink-0 ml-4 transition-transform group-open:rotate-180"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </summary>
+                <p className="px-8 pb-6 text-brand-subtle leading-relaxed">
+                  {item.a}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
