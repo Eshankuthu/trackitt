@@ -16,10 +16,22 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title:
-    "USCIS Visa Bulletin Tracker | H1B, I-140, H4 EAD & Green Card Tracking",
+    "Trackitt | USCIS Visa Bulletin, H1B Tracker, I-140, H4 EAD & Green Card",
   description:
-    "Track USCIS visa bulletins, H1B status, I-140 approvals, H4 EAD processing, and green card priority dates with AI-powered insights. The modern alternative for visa tracking. Available on web, iOS, and Android.",
+    "Trackitt alternative — track USCIS visa bulletins, H1B status, I-140 approvals, H4 EAD processing, and green card priority dates with Visa Bulletin AI. The best Trackitt replacement for immigration tracking.",
   keywords: [
+    "trackitt",
+    "trackitt USCIS",
+    "trackitt forum",
+    "trackitt H4 EAD",
+    "trackitt visa bulletin",
+    "trackitt i140",
+    "trackitt H1B tracker",
+    "trackitt visa tracker",
+    "trackitt green card tracker",
+    "trackitt alternative",
+    "trackitt replacement",
+    "trackitt immigration",
     "USCIS tracker",
     "visa bulletin tracker",
     "H1B tracker",
@@ -46,19 +58,20 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "USCIS Visa Bulletin Tracker | H1B, I-140, H4 EAD & Green Card Tracking",
+      "Trackitt | USCIS Visa Bulletin, H1B Tracker, I-140, H4 EAD & Green Card",
     description:
-      "Track USCIS visa bulletins, H1B status, I-140 approvals, H4 EAD processing, and green card priority dates with AI-powered insights.",
+      "Trackitt alternative — track USCIS visa bulletins, H1B, I-140, H4 EAD, and green card priority dates with Visa Bulletin AI.",
     url: "https://trackitt.org",
-    siteName: "Visa Bulletin AI",
+    siteName: "Trackitt.org",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "USCIS Visa Bulletin Tracker | H1B, I-140, H4 EAD & Green Card",
+    title:
+      "Trackitt | USCIS Visa Bulletin, H1B, I-140, H4 EAD & Green Card Tracker",
     description:
-      "Track USCIS visa bulletins, H1B, I-140, H4 EAD, and green card priority dates with AI-powered insights.",
+      "Trackitt alternative — track USCIS visa bulletins, H1B, I-140, H4 EAD, and green card priority dates with AI-powered insights.",
   },
   robots: {
     index: true,

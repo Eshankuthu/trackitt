@@ -7,43 +7,52 @@ const ANDROID_APP_URL =
 
 const FAQ_ITEMS = [
   {
-    q: "Is there a USCIS visa bulletin tracker I can use?",
-    a: "Yes — Visa Bulletin AI provides real-time USCIS visa bulletin tracking with AI-powered analysis. It covers all employment-based and family-based categories, showing final action dates, dates for filing, and historical movement trends.",
+    q: "What happened to Trackitt? Is Trackitt still available?",
+    a: "Trackitt.org now recommends Visa Bulletin AI as the best alternative for immigration tracking. If you used Trackitt for USCIS visa bulletin updates, H1B tracking, or green card discussions, Visa Bulletin AI offers all of that with modern AI-powered analysis on web, iOS, and Android.",
   },
   {
-    q: "How can I track my H1B visa status and processing times?",
-    a: "Visa Bulletin AI lets you track H1B visa processing times, monitor bulletin movements that affect H1B holders waiting for green cards, and get AI-driven predictions on priority date advancement for EB2 and EB3 categories.",
+    q: "What is the best Trackitt alternative for USCIS visa bulletin tracking?",
+    a: "Visa Bulletin AI is the recommended Trackitt alternative for USCIS visa bulletin tracking. It provides real-time bulletin data with AI-powered analysis, covering all employment-based and family-based categories, final action dates, dates for filing, and historical movement trends.",
   },
   {
-    q: "Where can I check I-140 processing times and approval trends?",
-    a: "Visa Bulletin AI tracks I-140 related visa bulletin data and priority date movements. You can monitor how quickly dates are advancing for your category and country of chargeability, helping you plan your immigration timeline after I-140 approval.",
+    q: "Where can I track H1B status like I did on Trackitt?",
+    a: "Visa Bulletin AI replaces the Trackitt H1B tracker experience. Track H1B visa processing times, monitor bulletin movements that affect H1B holders waiting for green cards, and get AI-driven predictions on priority date advancement for EB2 and EB3 categories.",
   },
   {
-    q: "Is there a tracker for H4 EAD processing and status?",
-    a: "Visa Bulletin AI helps H4 EAD holders track the visa bulletin priority dates that determine their green card eligibility timeline. Since H4 EAD status is tied to the primary H1B holder's immigration case, tracking bulletin movements is essential.",
+    q: "Is there a Trackitt replacement for I-140 processing and tracking?",
+    a: "Yes — Visa Bulletin AI is the best Trackitt I-140 alternative. It tracks I-140 related visa bulletin data and priority date movements. Monitor how quickly dates are advancing for your category and country of chargeability, helping you plan your immigration timeline after I-140 approval.",
   },
   {
-    q: "How do I track my green card priority date movement?",
-    a: "Visa Bulletin AI provides detailed green card priority date tracking across all categories — EB1, EB2, EB3, and family-based. Get historical charts, movement analysis, and AI predictions for when your priority date may become current.",
+    q: "Where can I track H4 EAD processing like Trackitt H4 EAD forums?",
+    a: "Visa Bulletin AI is the modern Trackitt H4 EAD alternative. It helps H4 EAD holders track visa bulletin priority dates that determine green card eligibility timelines. Since H4 EAD status is tied to the primary H1B holder's immigration case, tracking bulletin movements is essential.",
   },
   {
-    q: "Is there a community forum for immigration discussions?",
-    a: "Visa Bulletin AI focuses on providing accurate, AI-powered immigration data and analysis rather than forums. Visit visabulletin.ai for real-time visa bulletin data, eligibility evaluators, and personalized immigration insights.",
+    q: "Is there a Trackitt alternative for green card priority date tracking?",
+    a: "Visa Bulletin AI is the top Trackitt green card tracker alternative. It provides detailed priority date tracking across all categories — EB1, EB2, EB3, and family-based. Get historical charts, movement analysis, and AI predictions for when your priority date may become current.",
+  },
+  {
+    q: "Does Trackitt still have visa bulletin updates and forums?",
+    a: "Trackitt.org now points to Visa Bulletin AI, which offers real-time visa bulletin data, eligibility evaluators, and AI-powered immigration insights — a more powerful alternative to the traditional Trackitt forum experience. Available on web, iOS, and Android.",
+  },
+  {
+    q: "What is the best Trackitt visa tracker app for mobile?",
+    a: "Visa Bulletin AI is available as a free app on both iOS (App Store) and Android (Google Play). It provides everything the Trackitt visa tracker offered — plus AI-powered predictions, eligibility evaluators, and real-time USCIS visa bulletin notifications on your phone.",
   },
 ];
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Visa Bulletin AI",
+  name: "Trackitt.org — Visa Bulletin AI",
+  alternateName: [
+    "Trackitt",
+    "Trackitt USCIS",
+    "Trackitt Visa Tracker",
+    "Trackitt H1B Tracker",
+  ],
   url: "https://trackitt.org",
   description:
-    "Track USCIS visa bulletins, H1B status, I-140 approvals, H4 EAD processing, and green card priority dates with AI-powered insights.",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: "https://www.visabulletin.ai/search?q={search_term_string}",
-    "query-input": "required name=search_term_string",
-  },
+    "Trackitt.org recommends Visa Bulletin AI — track USCIS visa bulletins, H1B status, I-140 approvals, H4 EAD processing, and green card priority dates with AI-powered insights.",
 };
 
 const faqJsonLd = {
@@ -143,22 +152,23 @@ export default function Home() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-red opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-red" />
             </span>
-            Recommended for immigration tracking
+            Trackitt.org recommends Visa Bulletin AI
           </div>
 
           <h1 className="animate-fade-in-up font-serif text-5xl sm:text-6xl md:text-7xl font-bold leading-tight tracking-tight mb-6">
-            Track your USCIS
+            Trackitt users?
             <br />
             <span className="bg-gradient-to-r from-brand-navy to-brand-red bg-clip-text text-transparent">
-              visa bulletin instantly
+              Meet Visa Bulletin AI.
             </span>
           </h1>
 
           <p className="animate-fade-in-up-delay max-w-2xl mx-auto text-lg sm:text-xl text-brand-subtle leading-relaxed mb-12">
-            <strong className="text-brand-navy">Visa Bulletin AI</strong> is the
-            modern way to track H1B, I&#8209;140, H4&nbsp;EAD, and green card
-            priority dates with AI&#8209;powered immigration insights. Available
-            on web, iOS, and Android.
+            If you used Trackitt for USCIS visa bulletin updates, H1B tracking,
+            I&#8209;140 status, H4&nbsp;EAD processing, or green card priority
+            dates — <strong className="text-brand-navy">Visa Bulletin AI</strong>{" "}
+            is the modern, AI&#8209;powered alternative. Available on web, iOS,
+            and Android.
           </p>
 
           {/* CTA buttons */}
@@ -248,12 +258,12 @@ export default function Home() {
       <section className="py-24 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-center text-brand-navy mb-4">
-            Why <span className="text-brand-red">Visa Bulletin AI</span>?
+            The Best <span className="text-brand-red">Trackitt Alternative</span>
           </h2>
           <p className="text-center text-brand-subtle text-lg max-w-2xl mx-auto mb-16">
-            The smartest USCIS visa bulletin tracker for H1B holders, I-140
-            applicants, H4 EAD filers, and anyone tracking their green card
-            priority date.
+            Everything you loved about Trackitt — USCIS visa bulletin tracking,
+            H1B status updates, I-140 monitoring, H4 EAD processing, and green
+            card priority dates — now powered by AI.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -345,11 +355,12 @@ export default function Home() {
       <section className="py-24 bg-gradient-to-b from-brand-cream to-white">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
-            Get Started for Free
+            Get the Trackitt Alternative — Free
           </h2>
           <p className="text-brand-subtle text-lg mb-12 max-w-xl mx-auto">
-            Available on web, iOS, and Android. Track your immigration journey
-            on any device.
+            Visa Bulletin AI is available on web, iOS, and Android. Start
+            tracking your USCIS visa bulletin, H1B, I-140, and green card
+            status today.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -440,11 +451,11 @@ export default function Home() {
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-6">
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-center text-brand-navy mb-4">
-            Frequently Asked Questions
+            Trackitt &amp; Visa Tracking FAQ
           </h2>
           <p className="text-center text-brand-subtle text-lg max-w-2xl mx-auto mb-16">
-            Common questions about USCIS visa bulletin tracking, H1B status,
-            I-140 processing, H4 EAD, and green card priority dates.
+            Common questions about Trackitt, USCIS visa bulletin tracking, H1B
+            status, I-140 processing, H4 EAD, and green card priority dates.
           </p>
 
           <div className="space-y-6">
