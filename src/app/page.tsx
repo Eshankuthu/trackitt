@@ -1,65 +1,448 @@
 import Image from "next/image";
 
+const WEBSITE_URL = "https://www.visabulletin.ai";
+const IOS_APP_URL = "https://apps.apple.com/app/visa-bulletin-ai/id6743597789";
+const ANDROID_APP_URL =
+  "https://play.google.com/store/apps/details?id=com.elkwalk.visabulletin";
+
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <div className="flex flex-col min-h-screen">
+      {/* Nav */}
+      <header className="w-full border-b border-brand-border bg-white/80 backdrop-blur-md sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+          <div className="flex items-center gap-3">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/logo.png"
+              alt="Visa Bulletin AI logo"
+              width={40}
+              height={40}
+              className="rounded-lg"
             />
-            Deploy Now
-          </a>
+            <span className="font-serif text-xl font-bold tracking-tight text-brand-navy">
+              Visa Bulletin <span className="text-brand-red">AI</span>
+            </span>
+          </div>
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href={WEBSITE_URL}
             target="_blank"
             rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-brand-navy-light hover:shadow-lg"
           >
-            Documentation
+            Visit Website
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+              />
+            </svg>
           </a>
         </div>
-      </main>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-white via-brand-cream to-white">
+        {/* Decorative elements */}
+        <div className="absolute top-20 left-10 w-72 h-72 bg-brand-red/5 rounded-full blur-3xl animate-pulse-glow" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-brand-navy/5 rounded-full blur-3xl animate-pulse-glow" />
+        <div className="absolute inset-0 opacity-[0.02]">
+          <svg width="100%" height="100%">
+            <defs>
+              <pattern
+                id="grid"
+                width="40"
+                height="40"
+                patternUnits="userSpaceOnUse"
+              >
+                <path
+                  d="M 40 0 L 0 0 0 40"
+                  fill="none"
+                  stroke="#0c2340"
+                  strokeWidth="1"
+                />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+          </svg>
+        </div>
+
+        <div className="relative max-w-5xl mx-auto px-6 pt-24 pb-20 text-center">
+          {/* Badge */}
+          <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-brand-red/20 bg-brand-red/5 px-4 py-1.5 text-sm font-medium text-brand-red mb-8">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-red opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-red" />
+            </span>
+            Recommended for immigration tracking
+          </div>
+
+          <h1 className="animate-fade-in-up font-serif text-5xl sm:text-6xl md:text-7xl font-bold leading-tight tracking-tight mb-6">
+            Looking for an
+            <br />
+            <span className="bg-gradient-to-r from-brand-navy to-brand-red bg-clip-text text-transparent">
+              immigration tracker?
+            </span>
+          </h1>
+
+          <p className="animate-fade-in-up-delay max-w-2xl mx-auto text-lg sm:text-xl text-brand-subtle leading-relaxed mb-12">
+            <strong className="text-brand-navy">Visa Bulletin AI</strong> is the
+            modern way to track visa bulletins, run eligibility evaluators, and
+            get AI&#8209;powered immigration insights. Available on web, iOS,
+            and Android.
+          </p>
+
+          {/* CTA buttons */}
+          <div className="animate-fade-in-up-delay-2 flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+            <a
+              href={WEBSITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-3 rounded-full bg-brand-navy px-8 py-4 text-base font-semibold text-white shadow-lg shadow-brand-navy/20 transition-all hover:shadow-xl hover:shadow-brand-navy/30 hover:-translate-y-0.5"
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+                />
+              </svg>
+              Visit VisaBulletin.ai
+              <svg
+                className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </a>
+          </div>
+
+          {/* App Store Badges */}
+          <div className="animate-fade-in-up-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href={IOS_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-2xl bg-black px-6 py-3 text-white transition-all hover:bg-gray-900 hover:-translate-y-0.5 hover:shadow-lg"
+            >
+              <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+              </svg>
+              <div className="text-left">
+                <div className="text-[10px] uppercase tracking-wider opacity-80">
+                  Download on the
+                </div>
+                <div className="text-lg font-semibold leading-tight -mt-0.5">
+                  App Store
+                </div>
+              </div>
+            </a>
+
+            <a
+              href={ANDROID_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-2xl bg-black px-6 py-3 text-white transition-all hover:bg-gray-900 hover:-translate-y-0.5 hover:shadow-lg"
+            >
+              <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3.18 23.08c.44 0 .81-.36.81-.81V9.68c0-.45-.37-.82-.81-.82a.81.81 0 00-.81.82v12.59c0 .45.36.81.81.81zM20.82.92c-.44 0-.81.36-.81.81v12.59c0 .45.37.82.81.82.45 0 .81-.37.81-.82V1.73c0-.45-.36-.81-.81-.81z" />
+                <path d="M17.13 2.15l1.43-2.39a.3.3 0 00-.11-.41.3.3 0 00-.41.11l-1.45 2.42A8.2 8.2 0 0012 .91c-1.67 0-3.22.5-4.59.97L5.96-.51a.3.3 0 00-.41-.11.3.3 0 00-.11.41l1.43 2.39C4.4 3.72 2.84 6.42 2.84 9.5h18.32c0-3.08-1.56-5.78-4.03-7.35zM8.15 6.65a.78.78 0 110-1.56.78.78 0 010 1.56zm7.7 0a.78.78 0 110-1.56.78.78 0 010 1.56z" />
+                <path d="M2.84 10.63v9.58c0 .96.78 1.74 1.74 1.74h1.26v3.24c0 .45.37.81.81.81.45 0 .81-.36.81-.81v-3.24h4.08v3.24c0 .45.37.81.81.81.45 0 .81-.36.81-.81v-3.24h1.26c.96 0 1.74-.78 1.74-1.74v-9.58H2.84z" />
+              </svg>
+              <div className="text-left">
+                <div className="text-[10px] uppercase tracking-wider opacity-80">
+                  Get it on
+                </div>
+                <div className="text-lg font-semibold leading-tight -mt-0.5">
+                  Google Play
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Visa Bulletin AI */}
+      <section className="py-24 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-center text-brand-navy mb-4">
+            Why <span className="text-brand-red">Visa Bulletin AI</span>?
+          </h2>
+          <p className="text-center text-brand-subtle text-lg max-w-2xl mx-auto mb-16">
+            The smartest way to stay on top of your immigration journey —
+            built for applicants who want clarity, not confusion.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Card 1 */}
+            <div className="group rounded-3xl border-2 border-brand-border bg-white p-8 transition-all hover:border-brand-navy/20 hover:shadow-xl hover:-translate-y-1">
+              <div className="w-14 h-14 rounded-2xl bg-brand-navy/5 flex items-center justify-center mb-6 transition-colors group-hover:bg-brand-navy/10">
+                <svg
+                  className="w-7 h-7 text-brand-navy"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                  />
+                </svg>
+              </div>
+              <h3 className="font-serif text-xl font-bold text-brand-navy mb-3">
+                Real-Time Visa Bulletin
+              </h3>
+              <p className="text-brand-subtle leading-relaxed">
+                Instant access to the latest visa bulletin data with historical
+                trends and priority date movement tracking.
+              </p>
+            </div>
+
+            {/* Card 2 */}
+            <div className="group rounded-3xl border-2 border-brand-border bg-white p-8 transition-all hover:border-brand-red/20 hover:shadow-xl hover:-translate-y-1">
+              <div className="w-14 h-14 rounded-2xl bg-brand-red/5 flex items-center justify-center mb-6 transition-colors group-hover:bg-brand-red/10">
+                <svg
+                  className="w-7 h-7 text-brand-red"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                  />
+                </svg>
+              </div>
+              <h3 className="font-serif text-xl font-bold text-brand-navy mb-3">
+                AI-Powered Insights
+              </h3>
+              <p className="text-brand-subtle leading-relaxed">
+                Intelligent predictions and analysis powered by AI. Understand
+                movement patterns and get personalized insights.
+              </p>
+            </div>
+
+            {/* Card 3 */}
+            <div className="group rounded-3xl border-2 border-brand-border bg-white p-8 transition-all hover:border-brand-navy/20 hover:shadow-xl hover:-translate-y-1">
+              <div className="w-14 h-14 rounded-2xl bg-brand-navy/5 flex items-center justify-center mb-6 transition-colors group-hover:bg-brand-navy/10">
+                <svg
+                  className="w-7 h-7 text-brand-navy"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                  />
+                </svg>
+              </div>
+              <h3 className="font-serif text-xl font-bold text-brand-navy mb-3">
+                Eligibility Evaluators
+              </h3>
+              <p className="text-brand-subtle leading-relaxed">
+                Run evaluators to check your eligibility across categories.
+                Know exactly where you stand in the immigration process.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Download Section */}
+      <section className="py-24 bg-gradient-to-b from-brand-cream to-white">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
+            Get Started for Free
+          </h2>
+          <p className="text-brand-subtle text-lg mb-12 max-w-xl mx-auto">
+            Available on web, iOS, and Android. Track your immigration journey
+            on any device.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {/* Website */}
+            <a
+              href={WEBSITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col items-center gap-4 rounded-3xl border-2 border-brand-border bg-white p-8 transition-all hover:border-brand-navy hover:shadow-xl hover:-translate-y-1"
+            >
+              <div className="w-16 h-16 rounded-2xl bg-brand-navy flex items-center justify-center transition-transform group-hover:scale-110">
+                <svg
+                  className="w-8 h-8 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h3 className="font-serif text-lg font-bold text-brand-navy">
+                  Website
+                </h3>
+                <p className="text-sm text-brand-subtle mt-1">
+                  visabulletin.ai
+                </p>
+              </div>
+            </a>
+
+            {/* iOS */}
+            <a
+              href={IOS_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col items-center gap-4 rounded-3xl border-2 border-brand-border bg-white p-8 transition-all hover:border-brand-navy hover:shadow-xl hover:-translate-y-1"
+            >
+              <div className="w-16 h-16 rounded-2xl bg-brand-navy flex items-center justify-center transition-transform group-hover:scale-110">
+                <svg
+                  className="w-8 h-8 text-white"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                </svg>
+              </div>
+              <div>
+                <h3 className="font-serif text-lg font-bold text-brand-navy">
+                  iOS App
+                </h3>
+                <p className="text-sm text-brand-subtle mt-1">App Store</p>
+              </div>
+            </a>
+
+            {/* Android */}
+            <a
+              href={ANDROID_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col items-center gap-4 rounded-3xl border-2 border-brand-border bg-white p-8 transition-all hover:border-brand-navy hover:shadow-xl hover:-translate-y-1"
+            >
+              <div className="w-16 h-16 rounded-2xl bg-brand-navy flex items-center justify-center transition-transform group-hover:scale-110">
+                <svg
+                  className="w-8 h-8 text-white"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M17.13 2.15l1.43-2.39a.3.3 0 00-.11-.41.3.3 0 00-.41.11l-1.45 2.42A8.2 8.2 0 0012 .91c-1.67 0-3.22.5-4.59.97L5.96-.51a.3.3 0 00-.41-.11.3.3 0 00-.11.41l1.43 2.39C4.4 3.72 2.84 6.42 2.84 9.5h18.32c0-3.08-1.56-5.78-4.03-7.35zM8.15 6.65a.78.78 0 110-1.56.78.78 0 010 1.56zm7.7 0a.78.78 0 110-1.56.78.78 0 010 1.56zM2.84 10.63v9.58c0 .96.78 1.74 1.74 1.74h1.26v3.24c0 .45.37.81.81.81.45 0 .81-.36.81-.81v-3.24h4.08v3.24c0 .45.37.81.81.81.45 0 .81-.36.81-.81v-3.24h1.26c.96 0 1.74-.78 1.74-1.74v-9.58H2.84z" />
+                </svg>
+              </div>
+              <div>
+                <h3 className="font-serif text-lg font-bold text-brand-navy">
+                  Android App
+                </h3>
+                <p className="text-sm text-brand-subtle mt-1">Google Play</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="relative bg-gradient-to-r from-brand-navy via-brand-navy-light to-brand-navy text-white overflow-hidden">
+        {/* Red accent line */}
+        <div className="h-1 bg-gradient-to-r from-brand-red via-brand-red-light to-brand-red" />
+
+        {/* Decorative blur orbs */}
+        <div className="absolute top-10 left-1/4 w-64 h-64 bg-brand-navy-light/30 rounded-full blur-3xl" />
+        <div className="absolute bottom-10 right-1/4 w-48 h-48 bg-brand-red/10 rounded-full blur-3xl" />
+
+        <div className="relative max-w-6xl mx-auto px-6 py-16">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="flex flex-col items-center md:items-start gap-4">
+              <div className="flex items-center gap-3">
+                <Image
+                  src="/logo.png"
+                  alt="Visa Bulletin AI logo"
+                  width={36}
+                  height={36}
+                  className="rounded-lg"
+                />
+                <span className="font-serif text-xl font-bold">
+                  Visa Bulletin <span className="text-brand-red">AI</span>
+                </span>
+              </div>
+              <p className="text-white/60 text-sm max-w-xs text-center md:text-left">
+                The modern way to track visa bulletins and immigration
+                data. This page is not affiliated with the former Trackitt
+                website.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center md:items-end gap-3">
+              <div className="flex items-center gap-4">
+                <a
+                  href={WEBSITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/70 hover:text-white transition-colors text-sm"
+                >
+                  Website
+                </a>
+                <span className="text-white/20">|</span>
+                <a
+                  href={IOS_APP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/70 hover:text-white transition-colors text-sm"
+                >
+                  iOS App
+                </a>
+                <span className="text-white/20">|</span>
+                <a
+                  href={ANDROID_APP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/70 hover:text-white transition-colors text-sm"
+                >
+                  Android App
+                </a>
+              </div>
+              <a
+                href="mailto:support@visabulletin.ai"
+                className="text-white/50 hover:text-white/70 transition-colors text-xs"
+              >
+                support@visabulletin.ai
+              </a>
+              <p className="text-white/40 text-xs">
+                &copy; {new Date().getFullYear()} Elkwalk LLC. All rights
+                reserved.
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
