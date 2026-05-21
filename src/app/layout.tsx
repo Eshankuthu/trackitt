@@ -73,6 +73,9 @@ export const metadata: Metadata = {
     description:
       "Trackitt alternative — track USCIS visa bulletins, H1B, I-140, H4 EAD, and green card priority dates with AI-powered insights.",
   },
+  verification: {
+    google: "VtrLDUThPy71VGDsMs0vj20931xah2oofjjwHy5hXmU",
+  },
   robots: {
     index: true,
     follow: true,
